@@ -1,101 +1,122 @@
 # smart-application-ex-1
-
 Experiment 1: Relay, Servo and Stepper Motor Control Using ESP32
 
-Aim
+1. Aim
 
-To develop and simulate an ESP32-based control system to operate a relay, servo motor and stepper motor using digital output signals.
+To interface and control a relay, servo motor and stepper motor using an ESP32 microcontroller in the Wokwi simulation software and understand their operation through programmed digital outputs.
 
-Components Required
+2. Components Required
 
-1 ESP32 DevKit V1
+S.No.	Component	Quantity
 
-2 Relay module
+1	ESP32 Development Board	1
 
-3 Servo motor
+2	Relay Module	1
 
-4 Stepper motor
+3	Servo Motor (SG90)	1
 
-5 ULN2003 driver module
+4	Stepper Motor (28BYJ-48)	1
 
-Procedure
+5	ULN2003 Stepper Motor Driver	1
 
-Open Wokwi and create a new ESP32 project.
-Add ESP32 DevKit V1.
-Add relay, servo motor and stepper motor with ULN2003 driver.
-Connect the components according to the pin configuration.
-Write the ESP32 program.
-Start the simulation.
-Observe relay switching, servo rotation and stepper motor movement.
-ESP32 Program
+6	Jumper Wires	As required
+
+7	Wokwi Simulation Software	1
+
+3. Circuit Connections
+
+Use the following GPIO pin connections in Wokwi.
+
+Component	Pin	ESP32 GPIO
+
+Relay	IN	GPIO 23
+
+Servo	Signal	GPIO 18
+
+Stepper ULN2003	IN1	GPIO 19
+
+Stepper ULN2003	IN2	GPIO 21
+
+Stepper ULN2003	IN3	GPIO 22
+
+Stepper ULN2003	IN4	GPIO 25
+
+
+Power connections:
+
+
+- Connect the relay VCC and servo VCC to the appropriate supply.
+
+- Connect all grounds (GND) together.
+
+- Connect the stepper motor to the ULN2003 driver.
+
+- Connect the driver input pins to the ESP32 as shown above.
+
+4. Procedure
+
+1. Open the Wokwi website (https://wokwi.com/).
+
+2. Select New Project and choose ESP32.
+
+3. Add the required components: relay, servo motor and stepper motor.
+
+4. Connect the relay input pin to GPIO 23 of the ESP32.
+
+5. Connect the servo signal pin to GPIO 18.
+
+6. Connect the ULN2003 driver input pins to GPIO 19, 21, 22 and 25.
+
+7. Connect the stepper motor to the ULN2003 driver.
+
+8. Open the sketch.ino file.
+
+9. Enter the Arduino program given below.
+
+10. Click the Start Simulation button.
+
+11. Observe the relay switching operation.
+
+12. Observe the servo motor rotating to different angular positions.
+
+13. Observe the stepper motor rotating clockwise and anticlockwise.
+
+14. Verify the operation of all three devices.
+
+5. Program
+
+The following program is written using the ESP32 Arduino framework.
+
 #include <ESP32Servo.h>
-#include <AccelStepper.h>
+#include <Stepper.h>
 
+// Relay pin
 #define RELAY_PIN 23
+
+// Servo pin
 #define SERVO_PIN 18
 
-#define IN1 16
-#define IN2 17
-#define IN3 19
-#define IN4 21
+// Stepper motor configuration
+#define STEPS_PER_REV 2048
 
 Servo myServo;
 
-AccelStepper stepper(
-  AccelStepper::HALF4WIRE,
-  IN1, IN3, IN2, IN4
-);
+// Stepper motor pins
+Stepper myStepper(STEPS_PER_REV, 19, 22, 21, 25);
 
 void setup() {
   Serial.begin(115200);
 
+  // Relay initialization
   pinMode(RELAY_PIN, OUTPUT);
 
+  // Servo initialization
   myServo.attach(SERVO_PIN);
 
-  stepper.setMaxSpeed(500);
-  stepper.setAcceleration(200);
+  // Stepper initialization
+  myStepper.setSpeed(10);
 
-  Serial.println("Motor Control Started");
-}
-
-void loop() {
-  // Relay control
-  digitalWrite(RELAY_PIN, HIGH);
-  Serial.println("Relay ON");
-  delay(2000);
-
-  digitalWrite(RELAY_PIN, LOW);
-  Serial.println("Relay OFF");
-  delay(1000);
-
-  // Servo control
-  myServo.write(0);
-  Serial.println("Servo: 0 degrees");
-  delay(1000);
-
-  myServo.write(90);
-  Serial.println("Servo: 90 degrees");
-  delay(1000);
-
-  myServo.write(180);
-  Serial.println("Servo: 180 degrees");
-  delay(1000);
-
-  // Stepper motor control
-  stepper.moveTo(1024);
-
-  while (stepper.distanceToGo() != 0) {
-    stepper.run();
-  }
-
-  Serial.println("Stepper movement completed");
-
-  stepper.moveTo(0);
-
-  while (stepper.distanceToGo() != 0) {
-    stepper.run();
-  }
+  Serial.println("Relay, Servo and Stepper Control");
 }
 
 Expected Output
