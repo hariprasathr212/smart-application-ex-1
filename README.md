@@ -1,98 +1,105 @@
 # smart-application-ex-1
 
-GAS SENSOR MONITORING AND THRESHOLD INDICATION
+Experiment 6: Relay, Servo and Stepper Motor Control Using ESP32
+Aim
+To develop and simulate an ESP32-based control system to operate a relay, servo motor and stepper motor using digital output signals.
 
-AIM
+Components Required
+1 ESP32 DevKit V1
 
-To interface an MQ-2 gas sensor with an ESP32 microcontroller and monitor gas levels. To activate an LED and buzzer when the detected gas level exceeds a predefined threshold value.
+2 Relay module
 
-COMPONENTS REQUIRED
+3 Servo motor
 
-ESP32 Development Board
+4 Stepper motor
 
-MQ-2 Gas Sensor
-1 LED
-2 220Ω Resistor
-3 Buzzer  
-4 Connecting Wires
+5 ULN2003 driver module
 
-SOFTWARE REQUIRED
+Procedure
+Open Wokwi and create a new ESP32 project.
+Add ESP32 DevKit V1.
+Add relay, servo motor and stepper motor with ULN2003 driver.
+Connect the components according to the pin configuration.
+Write the ESP32 program.
+Start the simulation.
+Observe relay switching, servo rotation and stepper motor movement.
+ESP32 Program
+#include <ESP32Servo.h>
+#include <AccelStepper.h>
 
-1 Wokwi Simulator
-2 Arduino IDE (for physical implementation)
+#define RELAY_PIN 23
+#define SERVO_PIN 18
 
-THEORY
+#define IN1 16
+#define IN2 17
+#define IN3 19
+#define IN4 21
 
-The MQ-2 gas sensor is used to detect combustible gases and smoke in the surrounding environment. It is commonly used in gas leakage detection and safety monitoring systems.
+Servo myServo;
 
-The sensor provides an analog output corresponding to the detected gas concentration. The ESP32 reads this analog value using its ADC (Analog-to-Digital Converter).
-
-A threshold value is defined in the program. When the sensor reading exceeds this threshold, the ESP32 activates an LED and buzzer to indicate a possible gas leakage. When the reading is below the threshold, the system remains in normal condition.
-
-PIN CONFIGURATION
-
-MQ-2 Sensor	ESP32
-VCC	VIN
-GND	GND
-AO	GPIO 34
-Other Components	ESP32
-LED Anode (+) through 220Ω resistor	GPIO 2
-LED Cathode (-)	GND
-Buzzer (+)	GPIO 4
-Buzzer (-)	GND
-
-PROCEDURE
-
-Connect the MQ-2 gas sensor to the ESP32.
-Connect the analog output pin of the sensor to GPIO 34.
-Connect the LED to GPIO 2 through a 220Ω resistor.
-Connect the buzzer to GPIO 4.
-Upload the program to the ESP32.
-Open the Serial Monitor and set the baud rate to 115200.
-Observe the gas sensor readings.
-Increase the gas sensor reading in the simulation.
-When the reading exceeds the threshold value, the LED and buzzer turn ON.
-When the reading falls below the threshold value, the LED and buzzer turn OFF.
-
-
-
-PROGRAM
-
-
-const int GAS_PIN = 34;
-const int LED_PIN = 2;
-const int BUZZER_PIN = 4;
-const int GAS_LIMIT = 1800;
+AccelStepper stepper(
+  AccelStepper::HALF4WIRE,
+  IN1, IN3, IN2, IN4
+);
 
 void setup() {
-  pinMode(LED_PIN, OUTPUT);
-  pinMode(BUZZER_PIN, OUTPUT);
-
   Serial.begin(115200);
+
+  pinMode(RELAY_PIN, OUTPUT);
+
+  myServo.attach(SERVO_PIN);
+
+  stepper.setMaxSpeed(500);
+  stepper.setAcceleration(200);
+
+  Serial.println("Motor Control Started");
 }
 
 void loop() {
-  int value = analogRead(GAS_PIN);
+  // Relay control
+  digitalWrite(RELAY_PIN, HIGH);
+  Serial.println("Relay ON");
+  delay(2000);
 
-  bool alarm = value >= GAS_LIMIT;
+  digitalWrite(RELAY_PIN, LOW);
+  Serial.println("Relay OFF");
+  delay(1000);
 
-  digitalWrite(LED_PIN, alarm ? HIGH : LOW);
-  digitalWrite(BUZZER_PIN, alarm ? HIGH : LOW);
+  // Servo control
+  myServo.write(0);
+  Serial.println("Servo: 0 degrees");
+  delay(1000);
 
-  Serial.print("Gas Sensor Raw Value = ");
-  Serial.println(value);
+  myServo.write(90);
+  Serial.println("Servo: 90 degrees");
+  delay(1000);
 
-  if (alarm) {
-    Serial.println("WARNING: GAS DETECTED!");
-  } else {
-    Serial.println("Normal Condition");
+  myServo.write(180);
+  Serial.println("Servo: 180 degrees");
+  delay(1000);
+
+  // Stepper motor control
+  stepper.moveTo(1024);
+
+  while (stepper.distanceToGo() != 0) {
+    stepper.run();
   }
 
-  delay(500);
+  Serial.println("Stepper movement completed");
+
+  stepper.moveTo(0);
+
+  while (stepper.distanceToGo() != 0) {
+    stepper.run();
+  }
 }
 
-RESULT
+Expected Output
 
-Screenshot 2026-12-17 205218
+Relay switches ON and OFF.
+Servo motor rotates to 0°, 90° and 180°.
+Stepper motor rotates forward and returns to its initial position.
 
-Thus, the MQ-2 gas sensor was successfully interfaced with the ESP32 to monitor gas levels and provide an alert through an LED and buzzer when the predefined threshold value was exceeded.
+Result
+
+Thus, relay, servo motor and stepper motor control using ESP32 were successfully developed and simulated using Wokwi.
