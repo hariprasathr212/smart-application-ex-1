@@ -1,10 +1,13 @@
 # smart-application-ex-1
 
-Experiment 6: Relay, Servo and Stepper Motor Control Using ESP32
+Experiment 1: Relay, Servo and Stepper Motor Control Using ESP32
+
 Aim
+
 To develop and simulate an ESP32-based control system to operate a relay, servo motor and stepper motor using digital output signals.
 
 Components Required
+
 1 ESP32 DevKit V1
 
 2 Relay module
@@ -16,6 +19,7 @@ Components Required
 5 ULN2003 driver module
 
 Procedure
+
 Open Wokwi and create a new ESP32 project.
 Add ESP32 DevKit V1.
 Add relay, servo motor and stepper motor with ULN2003 driver.
