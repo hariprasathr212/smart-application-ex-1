@@ -9,16 +9,17 @@ To interface an MQ-2 gas sensor with an ESP32 microcontroller and monitor gas le
 COMPONENTS REQUIRED
 
 ESP32 Development Board
+
 MQ-2 Gas Sensor
-LED
-220Ω Resistor
-Buzzer
-Connecting Wires
+1 LED
+2 220Ω Resistor
+3 Buzzer  
+4 Connecting Wires
 
 SOFTWARE REQUIRED
 
-Wokwi Simulator
-Arduino IDE (for physical implementation)
+1 Wokwi Simulator
+2 Arduino IDE (for physical implementation)
 
 THEORY
 
@@ -29,6 +30,7 @@ The sensor provides an analog output corresponding to the detected gas concentra
 A threshold value is defined in the program. When the sensor reading exceeds this threshold, the ESP32 activates an LED and buzzer to indicate a possible gas leakage. When the reading is below the threshold, the system remains in normal condition.
 
 PIN CONFIGURATION
+
 MQ-2 Sensor	ESP32
 VCC	VIN
 GND	GND
