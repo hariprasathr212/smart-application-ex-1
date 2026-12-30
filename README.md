@@ -1,130 +1,153 @@
-# smart-application-ex-1
-Experiment 1: Relay, Servo and Stepper Motor Control Using ESP32
+# Relay, Servo and Stepper Motor Control
 
-1. Aim
+## Aim
+To interface and control a relay, servo motor and stepper motor using Arduino and understand their operation in automation applications.
 
-To interface and control a relay, servo motor and stepper motor using an ESP32 microcontroller in the Wokwi simulation software and understand their operation through programmed digital outputs.
+## Learning Objectives
+- Understand digital output control using a relay.
+- Control servo motor position using PWM signals.
+- Control stepper motor rotation and direction.
+- Understand motor interfacing in automation systems.
 
-2. Components Required
+## Required Components
+- Arduino Uno
+- 1-Channel Relay Module
+- Servo Motor (SG90)
+- Stepper Motor (28BYJ-48)
+- ULN2003 Stepper Motor Driver
+- Jumper Wires
+- Breadboard
 
-S.No.	Component	Quantity
+## Theory
 
-1	ESP32 Development Board	1
+A relay is an electrically operated switch used to control high-power devices using a low-power signal from a microcontroller.
 
-2	Relay Module	1
+A servo motor is used for precise angular position control. It receives PWM signals to rotate to a required angle, generally between 0° and 180°.
 
-3	Servo Motor (SG90)	1
+A stepper motor rotates in fixed angular steps. It is used in applications requiring accurate position and rotational control.
 
-4	Stepper Motor (28BYJ-48)	1
+These three devices are commonly used in industrial automation and robotics.
 
-5	ULN2003 Stepper Motor Driver	1
+## Connection / Tag Table
 
-6	Jumper Wires	As required
+| Point | Connection | Purpose |
+|---|---|---|
+| Relay VCC | 5V | Power supply |
+| Relay GND | GND | Common ground |
+| Relay IN | D7 | Relay control |
+| Servo VCC | 5V | Power supply |
+| Servo GND | GND | Common ground |
+| Servo Signal | D9 | Position control |
+| ULN2003 IN1 | D2 | Stepper control |
+| ULN2003 IN2 | D3 | Stepper control |
+| ULN2003 IN3 | D4 | Stepper control |
+| ULN2003 IN4 | D5 | Stepper control |
+| ULN2003 VCC | 5V | Power supply |
+| ULN2003 GND | GND | Common ground |
 
-7	Wokwi Simulation Software	1
+## Algorithm
 
-3. Circuit Connections
+1. Start the program.
+2. Initialize the relay, servo motor and stepper motor pins.
+3. Set the relay output to ON.
+4. Wait for a specified time.
+5. Turn OFF the relay.
+6. Move the servo motor to 0°.
+7. Rotate the servo motor to 90° and then 180°.
+8. Return the servo motor to 0°.
+9. Rotate the stepper motor clockwise for one complete revolution.
+10. Rotate the stepper motor anticlockwise for one complete revolution.
+11. Repeat the process continuously.
 
-Use the following GPIO pin connections in Wokwi.
+## Procedure
 
-Component	Pin	ESP32 GPIO
+1. Open Wokwi and create a new Arduino Uno project.
+2. Add a relay module, servo motor and 28BYJ-48 stepper motor with ULN2003 driver.
+3. Connect the components according to the connection table.
+4. Write and upload the Arduino program.
+5. Start the simulation.
+6. Observe the relay switching operation.
+7. Verify the servo motor angular movement.
+8. Observe the clockwise and anticlockwise rotation of the stepper motor.
 
-Relay	IN	GPIO 23
+## Program / Logic
 
-Servo	Signal	GPIO 18
-
-Stepper ULN2003	IN1	GPIO 19
-
-Stepper ULN2003	IN2	GPIO 21
-
-Stepper ULN2003	IN3	GPIO 22
-
-Stepper ULN2003	IN4	GPIO 25
-
-
-Power connections:
-
-
-- Connect the relay VCC and servo VCC to the appropriate supply.
-
-- Connect all grounds (GND) together.
-
-- Connect the stepper motor to the ULN2003 driver.
-
-- Connect the driver input pins to the ESP32 as shown above.
-
-4. Procedure
-
-1. Open the Wokwi website (https://wokwi.com/).
-
-2. Select New Project and choose ESP32.
-
-3. Add the required components: relay, servo motor and stepper motor.
-
-4. Connect the relay input pin to GPIO 23 of the ESP32.
-
-5. Connect the servo signal pin to GPIO 18.
-
-6. Connect the ULN2003 driver input pins to GPIO 19, 21, 22 and 25.
-
-7. Connect the stepper motor to the ULN2003 driver.
-
-8. Open the sketch.ino file.
-
-9. Enter the Arduino program given below.
-
-10. Click the Start Simulation button.
-
-11. Observe the relay switching operation.
-
-12. Observe the servo motor rotating to different angular positions.
-
-13. Observe the stepper motor rotating clockwise and anticlockwise.
-
-14. Verify the operation of all three devices.
-
-5. Program
-
-The following program is written using the ESP32 Arduino framework.
-
-#include <ESP32Servo.h>
+```cpp
+#include <Servo.h>
 #include <Stepper.h>
 
-// Relay pin
-#define RELAY_PIN 23
+#define RELAY_PIN 7
+#define SERVO_PIN 9
 
-// Servo pin
-#define SERVO_PIN 18
-
-// Stepper motor configuration
-#define STEPS_PER_REV 2048
+const int stepsPerRevolution = 2048;
 
 Servo myServo;
 
-// Stepper motor pins
-Stepper myStepper(STEPS_PER_REV, 19, 22, 21, 25);
+Stepper myStepper(
+  stepsPerRevolution, 2, 4, 3, 5
+);
 
 void setup() {
-  Serial.begin(115200);
+  Serial.begin(9600);
 
-  // Relay initialization
   pinMode(RELAY_PIN, OUTPUT);
-
-  // Servo initialization
   myServo.attach(SERVO_PIN);
 
-  // Stepper initialization
   myStepper.setSpeed(10);
 
-  Serial.println("Relay, Servo and Stepper Control");
+  Serial.println("Motor Control Started");
 }
 
-Expected Output
+void loop() {
 
-Relay switches ON and OFF.
-Servo motor rotates to 0°, 90° and 180°.
-Stepper motor rotates forward and returns to its initial position.
+  // Relay Control
+  digitalWrite(RELAY_PIN, HIGH);
+  Serial.println("Relay ON");
+  delay(2000);
 
-Result
+  digitalWrite(RELAY_PIN, LOW);
+  Serial.println("Relay OFF");
+  delay(1000);
 
-Thus, relay, servo motor and stepper motor control using ESP32 were successfully developed and simulated using Wokwi.
+  // Servo Motor Control
+  myServo.write(0);
+  delay(1000);
+
+  myServo.write(90);
+  delay(1000);
+
+  myServo.write(180);
+  delay(1000);
+
+  myServo.write(0);
+  delay(1000);
+
+  // Stepper Motor Clockwise
+  Serial.println("Stepper Clockwise");
+  myStepper.step(stepsPerRevolution);
+  delay(1000);
+
+  // Stepper Motor Anticlockwise
+  Serial.println("Stepper Anticlockwise");
+  myStepper.step(-stepsPerRevolution);
+  delay(1000);
+}
+```
+
+## Expected Output
+
+- Relay switches ON and OFF at the specified intervals.
+- Servo motor moves through 0°, 90° and 180° positions.
+- Stepper motor rotates one complete revolution clockwise.
+- Stepper motor rotates one complete revolution anticlockwise.
+- All operations repeat continuously.
+
+## Output
+<img width="1190" height="861" alt="Screenshot 2026-12-18 162729" src="https://github.com/user-attachments/assets/cae998cd-6634-4aea-a909-93fdf2cdc6f8" />
+<img width="1826" height="835" alt="Screenshot 2026-12-18 162907" src="https://github.com/user-attachments/assets/82f9c79f-5682-4784-8ac6-d2adeda3059a" />
+<img width="1021" height="931" alt="Screenshot 2026-12-18 162716" src="https://github.com/user-attachments/assets/80fe6f66-afef-433f-8e1e-4c5b6422cbda" />
+
+
+## Result
+
+The relay, servo motor and stepper motor were successfully interfaced with Arduino. Their switching, angular positioning and rotational operations were verified through simulation.
